@@ -1,0 +1,13 @@
+{
+  "name": "the-wall-story",
+  "version": "1.0.0",
+  "description": "Luxury home interiors landing page — single-file full stack",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}

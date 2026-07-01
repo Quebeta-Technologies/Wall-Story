@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Wall Story — Luxury Home Interiors</title>
+<meta name="description" content="Curators of luxury interiors — imported wallpapers, curtain fabrics, upholstery, wooden flooring and more." />
+<link rel="icon" type="image/png" href="/assets/logo.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+:root {
+  --cream: #F8F4EC;
+  --cream-2: #F1EBDE;
+  --pearl: #FFFFFF;
+  --grey-warm: #EBE4D6;
+  --ink: #1A1512;
+  --ink-soft: #4A4239;
+  --grey: #8B8072;
+  --champagne: #B08D57;
+  --gold-deep: #8B7048;
+  --gold-light: #D4B896;
+  --rose-gold: #C7A582;
+  --border: #E5DFD3;
+}
+
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; margin: 0; padding: 0; box-sizing: border-box; }
+* { font-family: 'Montserrat', sans-serif !important; }
+
+html, body {
+  background: var(--cream);
+  color: var(--ink);
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* ============================================================================
+   ROYAL ANIMATED BACKGROUND (fixed, behind everything)
+   ============================================================================ */
+#particleCanvas {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+}
+
+/* Floating gradient orbs — layered luxury feel */
+.royal-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35;
+}
+.orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, var(--gold-light), transparent 70%); top: 10%; left: -10%; animation: drift1 25s ease-in-out infinite; }
+.orb-2 { width: 600px; height: 600px; background: radial-gradient(circle, var(--rose-gold), transparent 70%); top: 40%; right: -10%; animation: drift2 30s ease-in-out infinite; }
+.orb-3 { width: 400px; height: 400px; background: radial-gradient(circle, var(--champagne), transparent 70%); bottom: 10%; left: 30%; animation: drift3 35s ease-in-out infinite; opacity: 0.2; }
+
+@keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(80px, 60px) scale(1.15); } }
+@keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-100px, 100px) scale(1.1); } }
+@keyframes drift3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(50px, -80px) scale(1.2); } }
+
+/* Damask/paisley SVG texture watermark */
+.royal-pattern {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.03;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23B08D57' stroke-width='0.8'><circle cx='60' cy='60' r='40'/><circle cx='60' cy='60' r='25'/><path d='M60 20 Q80 40 60 60 Q40 40 60 20 Z'/><path d='M60 100 Q40 80 60 60 Q80 80 60 100 Z'/><path d='M20 60 Q40 40 60 60 Q40 80 20 60 Z'/><path d='M100 60 Q80 80 60 60 Q80 40 100 60 Z'/></g></svg>");
+  background-repeat: repeat;
+}
+
+/* Content wrapper sits above background */
+.content-wrap { position: relative; z-index: 10; }
+
+/* ============================================================================
+   CUSTOM CURSOR
+   ============================================================================ */
+.cursor-dot {
+  position: fixed; width: 6px; height: 6px; background: var(--champagne);
+  border-radius: 50%; pointer-events: none; z-index: 9999;
+  transition: transform 0.15s ease;
+}
+.cursor-ring {
+  position: fixed; width: 40px; height: 40px; border: 1px solid var(--champagne);
+  border-radius: 50%; pointer-events: none; z-index: 9999;
+  transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+}
+.cursor-hover .cursor-ring {
+  width: 80px; height: 80px;
+  background: rgba(176,141,87,0.15);
+  border-color: var(--gold-deep);
+}
+@media (max-width: 768px) {
+  html, body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ============================================================================
+   GLASS MORPHISM (light variant)
+   ============================================================================ */
+.glass-light {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(176, 141, 87, 0.15);
+  box-shadow: 0 8px 40px rgba(139, 112, 72, 0.08);
+}
+.glass-cream {
+  background: rgba(248, 244, 236, 0.75);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(176, 141, 87, 0.12);
+}
+
+/* ============================================================================
+   TYPOGRAPHY (Montserrat everywhere)
+   ============================================================================ */
+.display-italic {
+  font-weight: 200;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--gold-deep);
+}
+.big-num {
+  font-weight: 100;
+  font-style: italic;
+  font-size: clamp(4rem, 10vw, 8rem);
+  line-height: 0.9;
+  color: var(--champagne);
+  letter-spacing: -0.03em;
+}
+
+/* Gold shimmer text effect */
+.gold-shimmer {
+  background: linear-gradient(120deg, var(--gold-deep) 20%, var(--gold-light) 40%, var(--rose-gold) 60%, var(--gold-deep) 80%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* ============================================================================
+   REVEAL ANIMATIONS
+   ============================================================================ */
+.reveal { opacity: 0; transform: translateY(40px); }
+.reveal-ready.reveal { opacity: 1; transform: translateY(0); transition: opacity 0.8s ease, transform 0.8s ease; }
+
+/* ============================================================================
+   VIDEO PIN
+   ============================================================================ */
+.video-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.hero-video {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.95) contrast(1.05) saturate(0.95);
+}
+
+/* ============================================================================
+   ORNATE FLOURISH
+   ============================================================================ */
+.flourish {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+}
+.flourish::before, .flourish::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+  max-width: 140px;
+}
+.flourish-mark {
+  color: var(--champagne); font-size: 1rem; letter-spacing: 0.5em;
+}
+
+/* ============================================================================
+   MARQUEE
+   ============================================================================ */
+.marquee { display: flex; overflow: hidden; }
+.marquee-track {
+  display: flex; gap: 4rem; padding-right: 4rem;
+  animation: scroll 40s linear infinite; white-space: nowrap;
+}
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ============================================================================
+   SERVICE CARD (light theme)
+   ============================================================================ */
+.service-card {
+  position: relative; overflow: hidden;
+  background: var(--pearl);
+  border: 1px solid var(--border);
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card:hover {
+  border-color: var(--champagne);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(139, 112, 72, 0.18);
+}
+.service-card .image-mask { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.service-card:hover .image-mask { transform: scale(1.08); }
+.service-card .card-number { transition: color 0.4s ease; }
+.service-card:hover .card-number { color: var(--champagne); }
+
+.portfolio-img { transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.portfolio-item:hover .portfolio-img { transform: scale(1.05); }
+
+/* ============================================================================
+   LUXURY BUTTON
+   ============================================================================ */
+.btn-luxury {
+  position: relative; display: inline-flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 2rem; border: 1px solid var(--champagne); color: var(--ink);
+  overflow: hidden; transition: color 0.5s ease;
+  font-weight: 400; letter-spacing: 0.25em; font-size: 0.7rem;
+  text-transform: uppercase; background: transparent;
+}
+.btn-luxury::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--gold-deep), var(--champagne), var(--gold-light));
+  transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+.btn-luxury:hover::before { transform: translateY(0); }
+.btn-luxury:hover { color: var(--pearl); }
+.btn-luxury > * { position: relative; z-index: 1; }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-deep), var(--champagne));
+  color: var(--pearl); border: none;
+}
+.btn-gold:hover { background: linear-gradient(135deg, var(--champagne), var(--gold-light)); color: var(--ink); }
+
+/* ============================================================================
+   SCROLL PROGRESS
+   ============================================================================ */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--champagne), var(--gold-light));
+  z-index: 100; transition: width 0.1s ease;
+}
+
+/* ============================================================================
+   FORM FIELDS (light theme)
+   ============================================================================ */
+.field {
+  background: transparent; border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0; color: var(--ink);
+  width: 100%; letter-spacing: 0.05em;
+  transition: border-color 0.3s ease;
+  font-size: 0.9rem;
+}
+.field:focus { outline: none; border-bottom-color: var(--champagne); }
+.field::placeholder {
+  color: var(--grey); text-transform: uppercase;
+  font-size: 0.7rem; letter-spacing: 0.25em;
+}
+
+/* ============================================================================
+   HERO STAGES
+   ============================================================================ */
+.stage {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.6s ease;
+  text-align: center; padding: 0 2rem;
+  color: var(--pearl);
+}
+.stage.active { opacity: 1; }
+
+/* Text shadow for legibility on video */
+.stage h1, .stage h2, .stage h3, .stage p, .stage div {
+  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+
+/* Selection + scrollbar */
+::selection { background: var(--champagne); color: var(--pearl); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold-deep), var(--champagne)); }
+
+/* Utility classes for our custom colors */
+.text-ink { color: var(--ink); }
+.text-ink-soft { color: var(--ink-soft); }
+.text-grey { color: var(--grey); }
+.text-champagne { color: var(--champagne); }
+.text-gold-deep { color: var(--gold-deep); }
+.text-pearl { color: var(--pearl); }
+.bg-cream { background: var(--cream); }
+.bg-pearl { background: var(--pearl); }
+.bg-grey-warm { background: var(--grey-warm); }
+.border-champagne { border-color: var(--champagne); }
+.border-warm { border-color: var(--border); }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress" style="width:0%"></div>
+
+<!-- ROYAL ANIMATED BACKGROUND -->
+<canvas id="particleCanvas"></canvas>
+<div class="royal-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="royal-pattern"></div>
+
+<div class="content-wrap">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 glass-cream">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+    <a href="#top" class="hover-target flex items-center gap-3">
+      <img src="/assets/logo.png" alt="The Wall Story" class="h-12 w-auto" />
+    </a>
+    <div class="hidden lg:flex items-center gap-10 text-xs uppercase font-medium text-ink-soft" style="letter-spacing: 0.25em;">
+      <a href="#story" class="hover-target hover:text-champagne transition">Story</a>
+      <a href="#services" class="hover-target hover:text-champagne transition">Services</a>
+      <a href="#portfolio" class="hover-target hover:text-champagne transition">Portfolio</a>
+      <a href="#process" class="hover-target hover:text-champagne transition">Process</a>
+      <a href="#location" class="hover-target hover:text-champagne transition">Location</a>
+      <a href="#contact" class="hover-target hover:text-champagne transition">Contact</a>
+    </div>
+    <a href="tel:09767479000" class="hover-target hidden md:flex items-center gap-3 text-xs uppercase text-ink-soft group" style="letter-spacing: 0.2em;">
+      <span class="w-8 h-[1px] bg-champagne group-hover:w-12 transition-all"></span>
+      <span class="font-medium">097674 79000</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO SCROLL-VIDEO -->
+<section id="top" class="relative" style="height: 500vh;">
+  <div class="video-pin">
+    <video id="heroVideo" class="hero-video" muted playsinline preload="auto" src="/assets/hero-video.mp4"></video>
+
+    <!-- Warm cream vignette overlay -->
+    <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(26,21,18,0.65) 0%, rgba(26,21,18,0.2) 25%, rgba(26,21,18,0.2) 70%, rgba(248,244,236,0.9) 100%);"></div>
+
+    <!-- Top brand indicator -->
+    <div class="absolute top-24 left-6 lg:left-12 text-[10px] uppercase text-pearl opacity-80" style="letter-spacing: 0.3em;">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-[1px] bg-champagne"></span>
+        <span>Est. Pune · India</span>
+      </div>
+    </div>
+
+    <!-- Stage 1 -->
+    <div class="stage active" data-stage="0">
+      <div class="max-w-5xl">
+        <div class="flourish mb-8"><span class="flourish-mark">✦</span></div>
+        <p class="text-xs md:text-sm mb-6 uppercase text-pearl opacity-80" style="letter-spacing: 0.4em; font-weight: 300;">Curators of Fine Interiors</p>
+        <h2 class="font-thin text-6xl md:text-8xl lg:text-[10rem] uppercase leading-[0.95]" style="letter-spacing: 0.05em; font-weight: 100;">
+          The Wall
+        </h2>
+        <div class="display-italic text-6xl md:text-8xl lg:text-[10rem] mt-2 gold-shimmer">Story</div>
+        <p class="mt-10 text-sm md:text-base text-pearl max-w-2xl mx-auto font-light leading-relaxed opacity-90" style="letter-spacing: 0.1em;">
+          Every wall holds a story. We are the storytellers — bringing imported wallpapers, bespoke fabrics, and heritage craft into your home.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stage 2 -->
+    <div class="stage" data-stage="1">
+      <div class="max-w-4xl">
+        <div class="eyebrow mb-6 text-champagne">Chapter One</div>
+        <h3 class="display-italic text-4xl md:text-6xl lg:text-7xl leading-tight">
+          The threshold<br/>where every story <span class="gold-shimmer">begins</span>
+        </h3>
+      </div>
+    </div>
+
+    <!-- Stage 3 -->
+    <div class="stage" data-stage="2">
+      <div class="max-w-4xl">
+        <div class="eyebrow mb-6 text-champagne">Chapter Two</div>
+        <h3 class="display-italic text-4xl md:text-6xl lg:text-7xl leading-tight">
+          Walls that speak<br/>in <span class="gold-shimmer">texture, colour</span><br/>and light
+        </h3>
+      </div>
+    </div>
+
+    <!-- Stage 4 -->
+    <div class="stage" data-stage="3">
+      <div class="max-w-4xl">
+        <div class="eyebrow mb-6 text-champagne">Chapter Three</div>
+        <h3 class="display-italic text-4xl md:text-6xl lg:text-7xl leading-tight">
+          Where <span class="gold-shimmer">upholstery</span><br/>meets craftsmanship
+        </h3>
+      </div>
+    </div>
+
+    <!-- Stage 5 -->
+    <div class="stage" data-stage="4">
+      <div class="max-w-4xl">
+        <div class="eyebrow mb-6 text-champagne">Your Chapter</div>
+        <h3 class="display-italic text-4xl md:text-6xl lg:text-7xl leading-tight mb-8">
+          Let us tell<br/>your <span class="gold-shimmer">story</span>
+        </h3>
+        <a href="#contact" class="btn-luxury btn-gold hover-target"><span>Begin Consultation</span><span>→</span></a>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] uppercase text-pearl opacity-70" style="letter-spacing: 0.4em;">
+      <div class="flex flex-col items-center gap-3">
+        <span>Scroll to explore</span>
+        <span class="w-[1px] h-12 bg-champagne animate-pulse"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="border-y bg-cream py-8 relative" style="border-color: var(--border);">
+  <div class="marquee">
+    <div class="marquee-track display-italic text-3xl md:text-5xl text-ink-soft">
+      <span>Imported Wallpapers</span><span class="text-champagne">✦</span>
+      <span>Curtain Fabrics</span><span class="text-champagne">✦</span>
+      <span>Upholstery</span><span class="text-champagne">✦</span>
+      <span>Wooden Flooring</span><span class="text-champagne">✦</span>
+      <span>Artefacts</span><span class="text-champagne">✦</span>
+      <span>Automated Curtains</span><span class="text-champagne">✦</span>
+      <span>Imported Wallpapers</span><span class="text-champagne">✦</span>
+      <span>Curtain Fabrics</span><span class="text-champagne">✦</span>
+      <span>Upholstery</span><span class="text-champagne">✦</span>
+      <span>Wooden Flooring</span><span class="text-champagne">✦</span>
+      <span>Artefacts</span><span class="text-champagne">✦</span>
+      <span>Automated Curtains</span><span class="text-champagne">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="relative py-32 lg:py-48">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-16">
+    <div class="lg:col-span-5">
+      <div class="eyebrow mb-6 reveal">— Our Story</div>
+      <h2 class="display-italic text-5xl md:text-6xl lg:text-7xl reveal text-ink">
+        A house becomes a<br/>home when its walls<br/>begin to <span class="gold-shimmer">whisper</span>.
+      </h2>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7 space-y-8">
+      <p class="text-lg leading-relaxed font-light reveal text-ink-soft">
+        The Wall Story was born from a simple belief — that every surface in your home is a canvas, and every canvas deserves a curator. For years we have travelled the world, sourcing the rarest wallpapers from Italy, the finest fabrics from Belgium, the softest upholstery from Denmark.
+      </p>
+      <p class="text-lg leading-relaxed font-light reveal text-gold-deep italic">
+        We do not decorate spaces. We compose them. Layer by layer, texture by texture, until your home becomes the most truthful expression of who you are.
+      </p>
+      <div class="grid grid-cols-3 gap-8 pt-8 border-t reveal" style="border-color: var(--border);">
+        <div>
+          <div class="big-num">15+</div>
+          <div class="eyebrow mt-4">Years of Craft</div>
+        </div>
+        <div>
+          <div class="big-num">500+</div>
+          <div class="eyebrow mt-4">Homes Composed</div>
+        </div>
+        <div>
+          <div class="big-num">40+</div>
+          <div class="eyebrow mt-4">Global Brands</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="relative py-32 lg:py-48 bg-grey-warm">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-8 mb-24">
+      <div class="lg:col-span-4">
+        <div class="eyebrow mb-6 reveal">— What We Offer</div>
+        <h2 class="display-italic text-5xl md:text-6xl lg:text-7xl reveal text-ink">
+          Ten crafts.<br/><span class="gold-shimmer">One vision.</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8 flex items-end">
+        <p class="text-base font-light leading-relaxed reveal text-ink-soft">
+          From the first roll of imported wallpaper to the final touch of an automated curtain — every service is executed with the same obsession for detail.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="relative py-32 lg:py-48 overflow-hidden bg-cream">
+  <div class="absolute inset-0 opacity-[0.04] pointer-events-none">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 display-italic text-[20rem] lg:text-[30rem] text-champagne whitespace-nowrap select-none">
+      Story
+    </div>
+  </div>
+  <div class="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
+    <div class="flourish mb-12"><span class="flourish-mark">✦ ✦ ✦</span></div>
+    <blockquote class="display-italic text-3xl md:text-5xl lg:text-6xl leading-[1.2] reveal text-ink">
+      "We are not in the business<br/>of selling <span class="gold-shimmer">walls</span>.<br/>We are in the business of<br/>telling <span class="gold-shimmer">stories</span>."
+    </blockquote>
+    <div class="mt-12 eyebrow">— The Wall Story Manifesto</div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="relative py-32 lg:py-48 bg-pearl">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-8 mb-24">
+      <div class="lg:col-span-8">
+        <div class="eyebrow mb-6 reveal">— Selected Works</div>
+        <h2 class="display-italic text-5xl md:text-6xl lg:text-7xl reveal text-ink">
+          Homes that became<br/><span class="gold-shimmer">stories worth telling</span>.
+        </h2>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6" id="portfolioGrid"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="relative py-32 lg:py-48 bg-cream">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-8 mb-24">
+      <div class="lg:col-span-6">
+        <div class="eyebrow mb-6 reveal">— How We Work</div>
+        <h2 class="display-italic text-5xl md:text-6xl lg:text-7xl reveal text-ink">
+          Four chapters.<br/>One <span class="gold-shimmer">masterpiece</span>.
+        </h2>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="processGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="relative py-32 lg:py-48 bg-grey-warm">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="text-center mb-24">
+      <div class="eyebrow mb-6 reveal">— Why The Wall Story</div>
+      <h2 class="display-italic text-5xl md:text-6xl lg:text-7xl reveal text-ink">
+        Curated with <span class="gold-shimmer">obsession</span>.
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="relative py-32 lg:py-48 bg-cream">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="eyebrow mb-6 reveal">— From Our Patrons</div>
+    <h2 class="display-italic text-5xl md:text-6xl lg:text-7xl mb-20 reveal text-ink">
+      What our clients<br/><span class="gold-shimmer">say about us</span>.
+    </h2>
+    <div class="grid md:grid-cols-3 gap-8" id="testimonialGrid"></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="relative py-32 lg:py-48 bg-pearl">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5">
+        <div class="eyebrow mb-6 reveal">— Visit The Studio</div>
+        <h2 class="display-italic text-5xl md:text-6xl lg:text-7xl mb-12 reveal text-ink">
+          Step into<br/>our <span class="gold-shimmer">gallery</span>.
+        </h2>
+        <div class="space-y-8">
+          <div>
+            <div class="eyebrow mb-3">Studio Address</div>
+            <p class="text-lg font-light leading-relaxed text-ink-soft">The Wall Story<br/>Pune, Maharashtra<br/>India</p>
+          </div>
+          <div>
+            <div class="eyebrow mb-3">Direct Line</div>
+            <a href="tel:09767479000" class="text-lg font-medium hover-target hover:text-champagne transition text-ink">097674 79000</a>
+          </div>
+          <div>
+            <div class="eyebrow mb-3">Studio Hours</div>
+            <p class="text-lg font-light leading-relaxed text-ink-soft">Monday – Saturday<br/>10:00 — 20:00</p>
+          </div>
+          <a href="https://share.google/tvb9Rcw4IPIp4xrKh" target="_blank" class="btn-luxury hover-target inline-flex mt-6"><span>Get Directions</span><span>↗</span></a>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="glass-light p-2 h-[500px] lg:h-full min-h-[500px]">
+          <iframe src="https://maps.google.com/maps?q=the+wall+story+pune&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-full" loading="lazy" style="filter: sepia(0.15) saturate(0.9);"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative py-32 lg:py-48 overflow-hidden bg-cream">
+  <div class="absolute inset-0 opacity-[0.04] pointer-events-none">
+    <div class="absolute bottom-0 right-0 display-italic text-[15rem] lg:text-[25rem] text-champagne whitespace-nowrap select-none leading-none">Contact.</div>
+  </div>
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-16">
+    <div class="lg:col-span-5">
+      <div class="eyebrow mb-6 reveal">— Begin Your Story</div>
+      <h2 class="display-italic text-5xl md:text-6xl lg:text-7xl mb-12 reveal text-ink">
+        Let's <span class="gold-shimmer">compose</span><br/>your home.
+      </h2>
+      <p class="text-base font-light leading-relaxed text-ink-soft">
+        Share a few details about your space. Our design consultant will reach out within 24 hours to schedule a private studio visit or on-site consultation.
+      </p>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <form id="contactForm" class="space-y-2 glass-light p-8 lg:p-12">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <input type="text" name="firstName" placeholder="First Name" class="field" required />
+          <input type="text" name="lastName" placeholder="Last Name" class="field" required />
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <input type="email" name="email" placeholder="Email" class="field" required />
+          <input type="tel" name="phone" placeholder="Phone" class="field" required />
+        </div>
+        <select name="service" class="field mb-6" style="color: var(--grey);">
+          <option>Service of Interest</option>
+          <option>Imported Wallpapers</option>
+          <option>Curtain Fabrics</option>
+          <option>Upholstery</option>
+          <option>Blinds</option>
+          <option>Artefacts</option>
+          <option>Wooden Flooring</option>
+          <option>PVC & SPC Flooring</option>
+          <option>Artificial Landscaping</option>
+          <option>Mattress</option>
+          <option>Automated Curtain Tracks</option>
+          <option>Full Home Consultation</option>
+        </select>
+        <textarea name="message" placeholder="Tell us about your space" rows="4" class="field mb-8"></textarea>
+        <button type="submit" class="btn-luxury btn-gold hover-target w-full justify-center" id="submitBtn">
+          <span>Send Enquiry</span><span>→</span>
+        </button>
+        <div id="formMsg" class="mt-4 text-center text-sm font-light hidden"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-pearl pt-32 pb-12 border-t" style="border-color: var(--border);">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-12 gap-12 mb-20">
+      <div class="lg:col-span-4">
+        <img src="/assets/logo.png" alt="The Wall Story" class="h-14 w-auto mb-6" />
+        <p class="text-sm font-light leading-relaxed max-w-sm text-ink-soft">
+          Curators of luxury home interiors. Every wall, every fabric, every thread — a story worth telling.
+        </p>
+      </div>
+      <div class="lg:col-span-2 lg:col-start-6">
+        <div class="eyebrow mb-6">Navigate</div>
+        <ul class="space-y-3 text-sm font-light text-ink-soft">
+          <li><a href="#story" class="hover-target hover:text-champagne">Story</a></li>
+          <li><a href="#services" class="hover-target hover:text-champagne">Services</a></li>
+          <li><a href="#portfolio" class="hover-target hover:text-champagne">Portfolio</a></li>
+          <li><a href="#process" class="hover-target hover:text-champagne">Process</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2">
+        <div class="eyebrow mb-6">Services</div>
+        <ul class="space-y-3 text-sm font-light text-ink-soft">
+          <li>Wallpapers</li><li>Fabrics</li><li>Upholstery</li><li>Flooring</li><li>Mattress</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="eyebrow mb-6">Contact</div>
+        <div class="space-y-3 text-sm font-light text-ink-soft">
+          <a href="tel:09767479000" class="hover-target block hover:text-champagne text-ink font-medium">097674 79000</a>
+          <p>Pune, Maharashtra<br/>India</p>
+          <div class="flex gap-4 pt-4">
+            <a href="#" class="hover-target hover:text-champagne">Instagram</a>
+            <a href="#" class="hover-target hover:text-champagne">Facebook</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-4 eyebrow" style="border-color: var(--border);">
+      <div>© 2026 The Wall Story. All rights reserved.</div>
+      <div>Crafted with obsession in Pune</div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /content-wrap -->
+
+<script>
+// ============================================================================
+// DATA
+// ============================================================================
+var services = [
+  { num: '01', name: 'Imported Wallpapers', tagline: 'Rare rolls from Italy, England and beyond', img: 'https://images.unsplash.com/photo-1615529182904-14819c35db37?w=800&q=80' },
+  { num: '02', name: 'Curtain Fabrics', tagline: 'Belgian linens, Italian silks, Danish weaves', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80' },
+  { num: '03', name: 'Upholstery', tagline: 'Bespoke sofa & chair reupholstery', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80' },
+  { num: '04', name: 'Blinds', tagline: 'Roller, roman and venetian collections', img: 'https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80' },
+  { num: '05', name: 'Artefacts', tagline: 'Sculptural objects, curated worldwide', img: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80' },
+  { num: '06', name: 'Wooden Flooring', tagline: 'Engineered oak, walnut and teak', img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80' },
+  { num: '07', name: 'PVC & SPC Flooring', tagline: 'Waterproof, wear-resistant, timeless', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80' },
+  { num: '08', name: 'Artificial Landscaping', tagline: 'Balconies that never lose their green', img: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80' },
+  { num: '09', name: 'Mattress', tagline: 'Sleep, engineered by masters of comfort', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80' },
+  { num: '10', name: 'Automated Curtain Tracks', tagline: 'Motorised, silent, intelligent', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80' }
+];
+
+var portfolio = [
+  { title: 'The Bavdhan Residence', category: 'Luxury Villa · Pune', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80' },
+  { title: 'Kalyani Nagar Penthouse', category: 'Sky Home · Pune', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80' },
+  { title: 'Koregaon Park Estate', category: 'Heritage Home · Pune', img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80' },
+  { title: 'Baner Sky Villa', category: 'Modern Home · Pune', img: 'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=1200&q=80' }
+];
+
+var processData = [
+  { num: '01', title: 'Discovery', text: 'A conversation about how you live, love and entertain.' },
+  { num: '02', title: 'Curation', text: 'We source materials from our global atelier network.' },
+  { num: '03', title: 'Composition', text: 'Layer by layer, your space begins to take shape.' },
+  { num: '04', title: 'Unveiling', text: 'The reveal — your home, rewritten.' }
+];
+
+var whyUs = [
+  { title: 'Global Sourcing', text: 'Direct imports from 40+ international ateliers.' },
+  { title: 'Bespoke Craft', text: 'Every piece tailored to your space, never off the shelf.' },
+  { title: 'End-to-End Care', text: 'From consultation to installation — one team.' },
+  { title: 'Heritage Expertise', text: '15+ years of composing interior stories.' }
+];
+
+var testimonials = [
+  { quote: 'They did not decorate our home. They gave it a soul.', author: 'Priya & Rohan Deshmukh', role: 'Villa Owner, Bavdhan' },
+  { quote: 'The wallpapers alone transformed our entire perception of the space.', author: 'Anjali Kulkarni', role: 'Homeowner, Baner' },
+  { quote: 'Every material, every finish — chosen with an obsession that shows.', author: 'Vikram Shah', role: 'Penthouse, Koregaon Park' }
+];
+
+// ============================================================================
+// RENDER
+// ============================================================================
+function renderServices() {
+  var html = services.map(function(s) {
+    return '<div class="service-card reveal group hover-target">' +
+      '<div class="aspect-[4/5] overflow-hidden bg-cream">' +
+        '<img src="' + s.img + '" alt="' + s.name + '" loading="lazy" class="image-mask w-full h-full object-cover" onerror="this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(135deg, var(--gold-light), var(--cream))\'" />' +
+      '</div>' +
+      '<div class="p-6 lg:p-8">' +
+        '<div class="flex items-start justify-between mb-4">' +
+          '<div class="card-number display-italic text-2xl text-gold-deep">' + s.num + '</div>' +
+          '<div class="w-8 h-[1px] bg-champagne mt-4"></div>' +
+        '</div>' +
+        '<h3 class="display-italic text-3xl mb-3 text-ink">' + s.name + '</h3>' +
+        '<p class="text-sm font-light leading-relaxed text-ink-soft">' + s.tagline + '</p>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('servicesGrid').innerHTML = html;
+}
+
+function renderPortfolio() {
+  var html = portfolio.map(function(p, i) {
+    var offset = (i % 2 === 1) ? ' md:mt-16' : '';
+    return '<div class="portfolio-item reveal group hover-target' + offset + '">' +
+      '<div class="aspect-[4/5] overflow-hidden bg-cream">' +
+        '<img src="' + p.img + '" alt="' + p.title + '" loading="lazy" class="portfolio-img w-full h-full object-cover" onerror="this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(135deg, var(--gold-light), var(--cream))\'" />' +
+      '</div>' +
+      '<div class="pt-6 flex justify-between items-start">' +
+        '<div>' +
+          '<h3 class="display-italic text-3xl mb-2 text-ink">' + p.title + '</h3>' +
+          '<div class="eyebrow">' + p.category + '</div>' +
+        '</div>' +
+        '<div class="text-champagne text-2xl">↗</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('portfolioGrid').innerHTML = html;
+}
+
+function renderProcess() {
+  var html = processData.map(function(p) {
+    return '<div class="reveal border-t pt-8" style="border-color: var(--border);">' +
+      '<div class="display-italic text-6xl text-champagne mb-6">' + p.num + '</div>' +
+      '<h3 class="display-italic text-3xl mb-4 text-ink">' + p.title + '</h3>' +
+      '<p class="text-sm font-light leading-relaxed text-ink-soft">' + p.text + '</p>' +
+    '</div>';
+  }).join('');
+  document.getElementById('processGrid').innerHTML = html;
+}
+
+function renderWhy() {
+  var html = whyUs.map(function(w) {
+    return '<div class="glass-light p-8 lg:p-10 reveal hover-target">' +
+      '<div class="w-10 h-10 border border-champagne rounded-full flex items-center justify-center mb-6 text-champagne">✦</div>' +
+      '<h3 class="display-italic text-2xl mb-4 text-ink">' + w.title + '</h3>' +
+      '<p class="text-sm font-light leading-relaxed text-ink-soft">' + w.text + '</p>' +
+    '</div>';
+  }).join('');
+  document.getElementById('whyGrid').innerHTML = html;
+}
+
+function renderTestimonials() {
+  var html = testimonials.map(function(t) {
+    return '<div class="reveal border-t pt-8" style="border-color: var(--border);">' +
+      '<div class="text-champagne text-4xl display-italic mb-4">"</div>' +
+      '<blockquote class="display-italic text-2xl leading-tight mb-8 text-ink">' + t.quote + '</blockquote>' +
+      '<div class="text-sm font-semibold text-ink">' + t.author + '</div>' +
+      '<div class="eyebrow mt-1">' + t.role + '</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('testimonialGrid').innerHTML = html;
+}
+
+// ============================================================================
+// PARTICLE BACKGROUND
+// ============================================================================
+function initParticles() {
+  var canvas = document.getElementById('particleCanvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var count = window.innerWidth < 768 ? 25 : 60;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (var i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.2,
+      vy: (Math.random() - 0.5) * 0.2,
+      size: Math.random() * 1.8 + 0.4,
+      opacity: Math.random() * 0.5 + 0.2,
+      pulse: Math.random() * Math.PI * 2
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(function(p) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.pulse += 0.02;
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+      var currentOpacity = p.opacity * (0.7 + Math.sin(p.pulse) * 0.3);
+
+      // Glow
+      var gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 6);
+      gradient.addColorStop(0, 'rgba(176, 141, 87, ' + (currentOpacity * 0.4) + ')');
+      gradient.addColorStop(1, 'rgba(176, 141, 87, 0)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Core dot
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(199, 165, 130, ' + currentOpacity + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// ============================================================================
+// INIT
+// ============================================================================
+document.addEventListener('DOMContentLoaded', function() {
+  renderServices();
+  renderPortfolio();
+  renderProcess();
+  renderWhy();
+  renderTestimonials();
+  initParticles();
+
+  // ---- Cursor ----
+  var dot = document.getElementById('cursorDot');
+  var ring = document.getElementById('cursorRing');
+  var mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX; mouseY = e.clientY;
+    dot.style.transform = 'translate(' + (mouseX - 3) + 'px, ' + (mouseY - 3) + 'px)';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    ring.style.transform = 'translate(' + (ringX - 20) + 'px, ' + (ringY - 20) + 'px)';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('.hover-target').forEach(function(el) {
+    el.addEventListener('mouseenter', function() { document.body.classList.add('cursor-hover'); });
+    el.addEventListener('mouseleave', function() { document.body.classList.remove('cursor-hover'); });
+  });
+
+  // ---- Scroll progress ----
+  var progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', function() {
+    var scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    progress.style.width = scrolled + '%';
+  });
+
+  // ---- GSAP ----
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.utils.toArray('.reveal').forEach(function(el) {
+    gsap.fromTo(el,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+      }
+    );
+  });
+
+  setTimeout(function() { document.body.classList.add('reveal-ready'); }, 2000);
+
+  // ---- Hero video scrub ----
+  var video = document.getElementById('heroVideo');
+  var heroSection = document.querySelector('#top');
+  var stages = document.querySelectorAll('.stage');
+
+  function setupScrub() {
+    if (!video.duration || isNaN(video.duration)) return false;
+    gsap.to(video, {
+      currentTime: video.duration,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroSection,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.5,
+        onUpdate: function(self) {
+          var p = self.progress;
+          var stageIndex = Math.min(Math.floor(p * stages.length), stages.length - 1);
+          stages.forEach(function(s, i) { s.classList.toggle('active', i === stageIndex); });
+        }
+      }
+    });
+    return true;
+  }
+
+  if (video.readyState >= 1) setupScrub();
+  else video.addEventListener('loadedmetadata', setupScrub);
+
+  window.addEventListener('load', function() {
+    setTimeout(function() { ScrollTrigger.refresh(); }, 500);
+  });
+
+  // ---- Smooth scroll ----
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // ---- Contact form (talks to backend API) ----
+  var form = document.getElementById('contactForm');
+  var msg = document.getElementById('formMsg');
+  var btn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btn.innerHTML = '<span>Sending...</span>';
+    var data = new FormData(form);
+    var payload = {};
+    data.forEach(function(v, k) { payload[k] = v; });
+
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(result) {
+      msg.textContent = result.message;
+      msg.classList.remove('hidden');
+      msg.style.color = result.success ? 'var(--gold-deep)' : '#c0392b';
+      if (result.success) {
+        form.reset();
+        btn.innerHTML = '<span>✓ Sent</span>';
+        setTimeout(function() { btn.innerHTML = '<span>Send Enquiry</span><span>→</span>'; }, 4000);
+      } else {
+        btn.innerHTML = '<span>Send Enquiry</span><span>→</span>';
+      }
+    })
+    .catch(function() {
+      msg.textContent = 'Connection error. Please call us at 097674 79000.';
+      msg.classList.remove('hidden');
+      msg.style.color = '#c0392b';
+      btn.innerHTML = '<span>Send Enquiry</span><span>→</span>';
+    });
+  });
+});
+</script>
+
+</body>
+</html>
